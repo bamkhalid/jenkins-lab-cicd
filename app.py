@@ -7,4 +7,3 @@ def subtract(a, b):
     """Soustrait b de a"""
     return a - b
 
-
