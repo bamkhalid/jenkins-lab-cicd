@@ -58,9 +58,9 @@ pipeline {
 	}
 
         stage('Deploy') {
-            when {
-                branch 'main'
-            }
+           // when {
+             //   branch 'main'
+            //}
             steps {
                 // Équivalent de when: manual
                 input message: 'Déployer en production ?', ok: 'Déployer'
