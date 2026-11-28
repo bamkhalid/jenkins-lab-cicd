@@ -37,7 +37,7 @@ pipeline {
                 // 1. Créer l'environnement virtuel
 		sh 'python3 -m venv .venv'
 		// 2. Installer flake8
-		sh '.venv/bin/pip install -r falke8 --cache-dir $PIP_CACHE_DIR'
+		sh '.venv/bin/pip install falke8 
 		// 3. Utiliser le flake8 du venv
 		sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
 	    }
