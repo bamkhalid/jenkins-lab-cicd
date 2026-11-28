@@ -17,7 +17,7 @@ pipeline {
     }
 
     // ============================================================
-    // STAGES : build -> lint -> test -> deploy
+    // STAGES : build -> test -> deploy
     // ============================================================
     stages {
         stage('Build') {
@@ -31,23 +31,15 @@ pipeline {
             }
         }
 
-	stage('Lint') {
+        stage('Test') {
             steps {
-                echo 'Vérification du style avec flake8...'
                 // 1. Créer l'environnement virtuel
-        	sh 'python3 -m venv .venv'
-        	// 2. Installer les dépendances DANS le venv (pas le pip3 global)
-        	sh '.venv/bin/pip install -r requirements.txt --cache-dir $PIP_CACHE_DIR'
-        	// 3. Utiliser le flake8 du venv
-        	// sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
-            }
-	}
-
-	stage('Test') {
-            steps {
-                echo 'Exécution des tests avec pytest...'
-        	// Utiliser directement le pytest installé dans le venv
-        	sh '.venv/bin/pytest test_app.py -v --junitxml=report.xml --cov=app --cov-report=term'
+                sh 'python3 -m venv .venv'
+                // 2. Installer les dépendances DANS le venv 
+                sh '.venv/bin/pip install -r requirements.txt --cache-dir $PIP_CACHE_DIR'
+                // Execution des test avec pytest 
+		    echo 'Exécution des tests avec pytest…'
+                sh '.venv/bin/pytest test_app.py -v --junitxml=report.xml --cov=app --cov-report=term'
             }
             post {
                 always {
@@ -58,12 +50,7 @@ pipeline {
 	}
 
         stage('Deploy') {
-           // when {
-             //   branch 'main'
-            //}
             steps {
-                // Équivalent de when: manual
-                input message: 'Déployer en production ?', ok: 'Déployer'
                 echo "Déploiement depuis la branche ${env.BRANCH_NAME}..."
                 echo 'Déploiement simulé terminé.'
             }
