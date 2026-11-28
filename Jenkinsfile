@@ -31,31 +31,32 @@ pipeline {
             }
         }
 
-    stage('Lint') {
-        steps {
-            echo 'Vérification du style avec flake8...'
-            // 1. Créer l'environnement virtuel
-            sh 'python3 -m venv .venv'
-            // 2. Installer les dépendances DANS le venv (pas le pip3 global)
-            sh '.venv/bin/pip install -r requirements.txt --cache-dir $PIP_CACHE_DIR'
-            // 3. Utiliser le flake8 du venv
-            sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
-        }
-    }
-
-    stage('Test') {
-        steps {
-            echo 'Exécution des tests avec pytest...'
-            // Utiliser directement le pytest installé dans le venv
-            sh '.venv/bin/pytest test_app.py -v --junitxml=report.xml --cov=app --cov-report=term'
-        }
-        post {
-            always {
-                junit 'report.xml'
-                archiveArtifacts artifacts: 'report.xml, .coverage', fingerprint: true
+	stage('Lint') {
+            steps {
+                echo 'Vérification du style avec flake8...'
+                // 1. Créer l'environnement virtuel
+        	sh 'python3 -m venv .venv'
+        	// 2. Installer les dépendances DANS le venv (pas le pip3 global)
+        	sh '.venv/bin/pip install -r requirements.txt --cache-dir $PIP_CACHE_DIR'
+        	// 3. Utiliser le flake8 du venv
+        	sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
             }
-        }
-    }
+	}
+
+	stage('Test') {
+            steps {
+                echo 'Exécution des tests avec pytest...'
+        	// Utiliser directement le pytest installé dans le venv
+        	sh '.venv/bin/pytest test_app.py -v --junitxml=report.xml --cov=app --cov-report=term'
+            }
+            post {
+                always {
+            	    junit 'report.xml'
+            	    archiveArtifacts artifacts: 'report.xml, .coverage', fingerprint: true
+        	}
+            }
+	}
+
         stage('Deploy') {
             when {
                 branch 'main'
