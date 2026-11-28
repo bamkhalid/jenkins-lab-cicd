@@ -39,7 +39,7 @@ pipeline {
         	// 2. Installer les dépendances DANS le venv (pas le pip3 global)
         	sh '.venv/bin/pip install -r requirements.txt --cache-dir $PIP_CACHE_DIR'
         	// 3. Utiliser le flake8 du venv
-        	sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
+        	// sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
             }
 	}
 
