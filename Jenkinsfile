@@ -45,7 +45,7 @@ pipeline {
         stage('Test') {
             steps {
                 // 1. Créer l'environnement virtuel
-                //sh 'python3 -m venv .venv'
+                sh 'python3 -m venv .venv'
                 // 2. Installer les dépendances DANS le venv 
                 sh '.venv/bin/pip install -r requirements.txt --cache-dir $PIP_CACHE_DIR'
                 // Execution des test avec pytest 
