@@ -67,6 +67,7 @@ pipeline {
     	
 	// Équivalent du workflow GitLab : ne pas lancer sur les branches de feature
     	// sauf si c'est une PR (merge request)
+        // lancement PR
     	   when {
                anyOf {
             	   branch 'main'
