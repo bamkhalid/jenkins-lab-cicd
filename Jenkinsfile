@@ -1,6 +1,14 @@
 pipeline {
     agent any
 
+    // Équivalent du workflow GitLab : ne pas lancer sur les branches de feature
+    // sauf si c'est une PR (merge request)
+    when {
+        anyOf {
+            branch 'main'
+            changeRequest()
+        }
+    }
     // ============================================================
     // VARIABLES D'ENVIRONNEMENT (équivalent au bloc variables)
     // ============================================================
