@@ -1,14 +1,6 @@
 pipeline {
     agent any
 
-    // Équivalent du workflow GitLab : ne pas lancer sur les branches de feature
-    // sauf si c'est une PR (merge request)
-    when {
-        anyOf {
-            branch 'main'
-            changeRequest()
-        }
-    }
     // ============================================================
     // VARIABLES D'ENVIRONNEMENT (équivalent au bloc variables)
     // ============================================================
@@ -69,9 +61,18 @@ pipeline {
 	}
 
         stage('Deploy') {
-            when {
-                branch 'main'
-            }
+          //  when {
+            //    branch 'main'
+            //}
+    	
+	// Équivalent du workflow GitLab : ne pas lancer sur les branches de feature
+    	// sauf si c'est une PR (merge request)
+    	   when {
+               anyOf {
+            	   branch 'main'
+            	   changeRequest()
+               }
+    	   }
             steps {
                 input message: 'Déployer en production ?', ok: 'Déployer'
 		echo "Déploiement depuis la branche ${env.BRANCH_NAME}..."
